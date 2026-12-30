@@ -1,0 +1,13 @@
+{
+  "name": "connect-four",
+  "version": "1.0.0",
+  "description": "Connect Four with an AI opponent (SE Fall 2026, QuadraTech)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/board.test.js tests/ai.test.js tests/controller.test.js",
+    "test:all": "node --test",
+    "coverage": "node --test --experimental-test-coverage"
+  }
+}
