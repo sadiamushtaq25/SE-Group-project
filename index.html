@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Connect Four</title>
+<meta name="description" content="Connect Four against the computer, a friend, or watch two computers play.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="unloaded"><b>Some game files are missing.</b> If you opened this from a ZIP, extract the whole ZIP first. Otherwise run: npm run build</p>
+
+<svg class="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <rect width="1200" height="800" fill="#1d2b53"/>
+  <g fill="#283a6b"><circle cx="40" cy="120" r="150"/><circle cx="1170" cy="640" r="230"/><circle cx="780" cy="60" r="90"/><circle cx="90" cy="740" r="100"/></g>
+</svg>
+
+<header>
+  <button id="home" class="brand" type="button" aria-label="Connect Four, back to the start screen"><span id="brandDisc"></span>Connect Four</button>
+  <span class="tools">
+    <button id="rulesBtn" type="button" class="ghost">How to play</button>
+    <button id="sound" type="button" class="ghost icon" aria-pressed="true" aria-label="Sound"></button>
+  </span>
+</header>
+
+<noscript><p class="broken">The game could not be displayed. Please reload the page.</p></noscript>
+<p id="broken" class="broken" role="alert" hidden>The game could not be displayed. Please reload the page.</p>
+
+<main>
+  <!-- Start screen -->
+  <section id="start" class="start" aria-labelledby="title">
+    <div class="card">
+      <h1 id="title">Connect Four</h1>
+      <p class="lead">Drop discs. Line up four before your rival does.</p>
+
+      <div class="pair" id="nameSet">
+        <label id="nameBox1"><span id="nameLabel1">What is your name?</span><input id="name1" type="text" maxlength="16" autocomplete="off" placeholder="Type your name"></label>
+        <label id="nameBox2" hidden><span>Yellow player's name</span><input id="name2" type="text" maxlength="16" autocomplete="off" placeholder="Type a name"></label>
+      </div>
+      <fieldset id="modeSet"><legend>Who is playing?</legend><div class="seg" id="modes"></div></fieldset>
+      <div class="pair">
+        <fieldset id="levelSet"><legend id="levelLegend">Difficulty</legend><div class="seg" id="levels"></div></fieldset>
+        <fieldset id="firstSet"><legend>First move</legend><div class="seg" id="firsts"></div></fieldset>
+        <fieldset id="rivalSet" hidden><legend>Yellow computer</legend><div class="seg" id="rivals"></div></fieldset>
+      </div>
+      <fieldset id="discSet"><legend id="discLegend">Your disc</legend><div class="discs" id="discs1"></div></fieldset>
+      <fieldset id="discSet2" hidden><legend>Yellow player's disc</legend><div class="discs" id="discs2"></div></fieldset>
+      <button id="play" class="main" type="button">New Game</button>
+    </div>
+    <div class="poster" aria-hidden="true">
+      <div class="demo" id="demo"></div>
+      <div class="pals"><span id="pal1"></span><span id="pal2"></span></div>
+    </div>
+  </section>
+
+  <!-- Game screen -->
+  <section id="game" class="game" aria-label="Game" hidden>
+    <div class="stage">
+      <div class="board" id="board"></div>
+    </div>
+    <aside class="panel">
+      <div class="players">
+        <div class="player p1" id="card1"><span class="face"></span><span class="who"><b></b><small></small></span><strong></strong></div>
+        <div class="player p2" id="card2"><span class="face"></span><span class="who"><b></b><small></small></span><strong></strong></div>
+      </div>
+      <p id="turn" class="turn" role="status"></p>
+      <p id="note" class="note" role="alert"></p>
+      <div class="controls">
+        <label id="levelBox"><span>Difficulty</span><select id="level"></select></label>
+        <label id="firstBox"><span>First move</span><select id="first"></select></label>
+        <label id="rivalBox" hidden><span>Yellow computer</span><select id="rival"></select></label>
+        <button id="newGame" class="main" type="button">New Game</button>
+        <button id="hint" class="second" type="button">Show a hint</button>
+      </div>
+      <p class="tally" id="tally"></p>
+    </aside>
+  </section>
+</main>
+
+<dialog id="ask" aria-labelledby="askText">
+  <h2 id="askText">Abandon the current game?</h2>
+  <p>The discs on the board will be cleared.</p>
+  <div class="row"><button id="askYes" class="main" type="button">Yes, abandon it</button><button id="askNo" class="second" type="button">Keep playing</button></div>
+</dialog>
+
+<dialog id="rules" aria-labelledby="rulesTitle">
+  <h2 id="rulesTitle">How to play</h2>
+  <p>Take turns dropping a disc into one of the seven columns. It falls to the lowest free space.</p>
+  <div class="examples">
+    <figure><div id="ex1"></div><figcaption>Across</figcaption></figure>
+    <figure><div id="ex2"></div><figcaption>Up</figcaption></figure>
+    <figure><div id="ex3"></div><figcaption>Diagonal</figcaption></figure>
+  </div>
+  <p>The first to line up four discs wins. If all 42 spaces fill up with no line of four, it is a draw.</p>
+  <p><b>Keyboard:</b> press 1 to 7 to drop a disc in that column, or use the arrow keys and Enter. Press H for a hint and N for a new game.</p>
+  <button id="rulesOk" class="main" type="button">Got it</button>
+</dialog>
+
+<script src="game.js"></script>
+</body>
+</html>
