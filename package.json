@@ -6,7 +6,7 @@
   "private": true,
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test tests/board.test.js tests/ai.test.js tests/controller.test.js",
+    "test": "node --test tests/board.test.js tests/ai.test.js tests/controller.test.js tests/modes.test.js",
     "test:all": "node --test",
     "coverage": "node --test --experimental-test-coverage"
   }
